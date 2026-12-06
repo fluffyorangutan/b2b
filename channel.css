@@ -1,0 +1,78 @@
+/* channel.css · the channel's rules, cut out of flicks's app.css on 23 oct 2026 (FL-51).
+   the tokens they read (--paper, --ink, --ink-light, --s1 to --s6) are flicks's.
+   --sky is the voyage's one dark ground. */
+:root { --sky: #0b0b0d; }
+
+/* ---------------------------------------------------------------------------
+   the channel · the tv page (FL-32). a page from the menu, in direction b.
+   watched is solid and not yet watched is dotted, the same pair as the chips.
+   the only marks are ◆, finale week, dark days, owed and end.
+   --------------------------------------------------------------------------- */
+.channel { padding-top: 14px; max-width: 1168px; outline: none; }
+.tvmarks { margin: 0 0 var(--s2); }
+/* the voyage. the one dark surface in the app, full width of the column. */
+.tvvoyage { display: block; width: 100%; height: 280px; background: var(--sky); margin: 0 0 var(--s5); }
+.tvtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 56px; }
+.tvtop > .tvpart:only-child { grid-column: 1 / -1; }
+.tvmark {
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+  color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+}
+.tvpart { margin-bottom: var(--s4); }
+.tvpart > h2, .tvtool > h2 { border-top: 1px solid var(--ink); padding-top: var(--s2); margin-bottom: 0; }
+
+.tvlistings { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 36px; row-gap: 0; }
+.tvlisting { display: flex; align-items: baseline; gap: 14px; min-height: 44px; }
+.tvlisting .tvname { font-size: 20px; font-weight: 300; }
+.tveps { display: inline-flex; gap: 12px; }
+.ep {
+  font-size: 15px; color: var(--ink-light); font-weight: 400;
+  border-bottom: 1px dotted var(--ink-light); padding-bottom: 1px;
+}
+.ep.done { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); }
+.tvcoming { margin: 0; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 300; }
+
+.tvrows { display: flex; flex-direction: column; }
+.tvrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 64px 64px 64px 72px 44px;
+  column-gap: 20px; align-items: end;
+  border-bottom: 1px dotted var(--ink-light);
+}
+.tvrow > * { min-height: 44px; display: flex; align-items: flex-end; padding-bottom: 6px; }
+.tvrow .btn { padding-bottom: 0; }
+.tvhead { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding-top: var(--s2); }
+.tvhead > h2 { margin: 0; min-height: 22px; padding-bottom: 2px; }
+.tvhead > span { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-light); min-height: 22px; padding-bottom: 2px; }
+.tvrow .tvname { font-size: 19px; font-weight: 400; }
+.tvkind, .tvseason { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-light); }
+.tvrow .tvmark { align-self: end; margin-bottom: 6px; min-height: 0; display: inline; }
+.tvnum { width: 56px; font-size: 17px; text-align: left; }
+.tvoff { color: var(--ink-light); }
+
+.tvtools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; margin-bottom: var(--s4); }
+.tvline { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 22px; row-gap: var(--s2); }
+#tvcatch { font-size: 17px; max-width: 260px; }
+#tvadd { font-size: 19px; width: 170px; }
+.tvline .chips { flex: none; column-gap: 14px; }
+
+.tvseasonrow { grid-template-columns: minmax(0, 1fr) 64px 64px 72px minmax(0, 1.4fr); }
+.tvnote { width: 100%; font-size: 15px; font-weight: 300; color: var(--ink-light); }
+
+@media (max-width: 700px) {
+  .channel { padding-top: 12px; }
+  .tvvoyage { height: 230px; margin-bottom: var(--s4); }
+  .tvtop { grid-template-columns: minmax(0, 1fr); }
+  .tvlisting .tvname { font-size: 20px; }
+  .tvrow { grid-template-columns: minmax(0, 1fr) 52px 52px 44px 44px; column-gap: 8px; }
+  .tvrow .tvkind, .tvrow .tvseason, .tvhead > :nth-child(2), .tvhead > :nth-child(3) { display: none; }
+  .tvseasonrow { grid-template-columns: minmax(0, 1fr) 52px 64px; }
+  .tvseasonrow .tvnote { grid-column: 1 / -1; }
+  .tvtools { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); }
+  .tvnum, #tvcatch, #tvadd { font-size: 16px; }
+}
+
+/* the footer: credits, then the stamp from VERSION as the last line. */
+.tvfoot { margin-top: var(--s5); border-top: 1px solid var(--ink); padding-top: var(--s2); }
+.tvfoot p { margin: 0; font-size: 13px; color: var(--ink-light); }
+.tvfoot a { color: inherit; }

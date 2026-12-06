@@ -1,0 +1,24 @@
+# REUSE.toml · which path carries which licence · https://reuse.software/spec-3.3/
+version = 1
+
+# the code
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Nevil Hitesh"
+SPDX-License-Identifier = "MIT"
+
+# the words and the briefs
+[[annotations]]
+path = ["*.md", "**/*.md", "briefs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Nevil Hitesh"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# the show table · written by tools/shows.py · counts from wikidata (CC0),
+# article titles and links and one infobox count from wikipedia (CC BY-SA 4.0)
+[[annotations]]
+path = ["src/shows.js"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Nevil Hitesh", "Wikidata contributors", "Wikipedia contributors"]
+SPDX-License-Identifier = "MIT AND CC0-1.0 AND CC-BY-SA-4.0"

@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+# the shows lookup cache. src/shows.js is the record, this is not.
+tools/shows_cache.json
